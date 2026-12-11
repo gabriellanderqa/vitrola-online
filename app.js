@@ -102,6 +102,23 @@ function renderShelf() {
     </div>`).join('');
 }
 
+// contracapa: imagem, se houver; senão, uma contracapa desenhada com a lista de faixas
+function backSVG(d) {
+  if (d.contracapa) return `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#222"/><image href="${esc(d.contracapa)}" width="200" height="200" preserveAspectRatio="xMidYMid slice"/></svg>`;
+  const [a, b] = d.cores || ['#e4572e', '#f2b134'];
+  const fg = textOn(a);
+  const cut = s => { s = String(s || ''); return s.length > 34 ? s.slice(0, 33) + '…' : s; };
+  let y = 30, out = `<rect width="200" height="200" fill="${esc(a)}"/><rect x="0" y="0" width="200" height="6" fill="${esc(b)}"/>` +
+    `<text x="14" y="${y}" font-family="DM Serif Display, Georgia, serif" font-size="16" fill="${fg}">${esc(cut(d.titulo))}</text>`;
+  y += 13; out += `<text x="14" y="${y}" font-family="Work Sans, sans-serif" font-size="8" fill="${fg}" fill-opacity=".75">${esc(cut(d.artista))}${d.ano ? ' · ' + esc(d.ano) : ''}</text>`;
+  for (const [side, list] of [['A', d.ladoA || []], ['B', d.ladoB || []]]) {
+    if (!list.length) continue;
+    y += 18; out += `<text x="14" y="${y}" font-family="Work Sans, sans-serif" font-size="8" font-weight="600" fill="${fg}">LADO ${side}</text>`;
+    list.slice(0, 8).forEach((t, i) => { y += 11; out += `<text x="14" y="${y}" font-family="Work Sans, sans-serif" font-size="8" fill="${fg}" fill-opacity=".9">${i + 1}. ${esc(cut(t.titulo || 'Faixa ' + (i + 1)))}</text>`; });
+  }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">${out}</svg>`;
+}
+
 /* ---------- Capa / disco escolhido ---------- */
 let sleeveDisc = null;
 function selectDisc(d) {
@@ -109,7 +126,10 @@ function selectDisc(d) {
   renderShelf();
   const sl = $('#sleeve');
   sl.classList.remove('out', 'empty');
-  $('#sleeveCover').innerHTML = coverSVG(d);
+  $('#coverFront').innerHTML = coverSVG(d);
+  $('#coverBack').innerHTML = backSVG(d);
+  turnCover(false);
+  $('#sleeveTools').hidden = false;
   $('#sleeveLabel').style.background = labelColor(d);
   $('#sleeveInfo').innerHTML = `<strong>${esc(d.titulo)}</strong><span>${esc(d.artista || '')}</span><span>Arraste o disco até a vitrola, ou clique nele.</span>`;
   updateSleeve();
@@ -516,8 +536,31 @@ async function flipDisc() {
 })();
 
 $('#sleeveCover').addEventListener('click', () => {
-  if (sleeveDisc && !(S.disc && S.disc.id === sleeveDisc.id)) { ensureAudio(); placeOnPlatter(sleeveDisc, $('#sleeveVinyl').getBoundingClientRect()); }
+  if (!sleeveDisc) return;
+  if (coverFlipped) { openZoom(); return; }   // na contracapa, clicar amplia
+  if (!(S.disc && S.disc.id === sleeveDisc.id)) { ensureAudio(); placeOnPlatter(sleeveDisc, $('#sleeveVinyl').getBoundingClientRect()); }
 });
+
+/* ---------- Capa e contracapa ---------- */
+let coverFlipped = false, zoomBack = false;
+function turnCover(back) {
+  coverFlipped = back;
+  $('#sleeveCover').classList.toggle('flipped', back);
+  $('#btnTurnCover').textContent = back ? 'Ver capa' : 'Ver contracapa';
+}
+const dlgZoom = $('#dlgZoom');
+function drawZoom() {
+  const d = sleeveDisc;
+  const src = zoomBack ? d.contracapa : d.capa;
+  $('#zoomArt').innerHTML = src ? `<img src="${esc(src)}" alt="${zoomBack ? 'Contracapa' : 'Capa'} de ${esc(d.titulo)}">` : (zoomBack ? backSVG(d) : coverSVG(d));
+  $('#zoomTurn').textContent = zoomBack ? 'Ver capa' : 'Ver contracapa';
+}
+function openZoom() { if (!sleeveDisc) return; zoomBack = coverFlipped; drawZoom(); dlgZoom.showModal(); }
+$('#btnTurnCover').addEventListener('click', () => turnCover(!coverFlipped));
+$('#btnZoom').addEventListener('click', openZoom);
+$('#zoomTurn').addEventListener('click', () => { zoomBack = !zoomBack; drawZoom(); });
+$('#zoomClose').addEventListener('click', () => dlgZoom.close());
+dlgZoom.addEventListener('click', e => { if (e.target === dlgZoom) dlgZoom.close(); });
 
 /* ---------- Clicar nos sulcos para posicionar a agulha ---------- */
 $('#hit').addEventListener('click', e => {
@@ -585,7 +628,7 @@ $('#shelf').addEventListener('click', e => {
     const id = del.dataset.del;
     if (S.disc && S.disc.id === id) ejectNow(true);
     myDiscs = myDiscs.filter(d => d.id !== id); saveMine();
-    if (sleeveDisc && sleeveDisc.id === id) { sleeveDisc = null; $('#sleeve').classList.add('empty'); $('#sleeveCover').innerHTML = ''; $('#sleeveInfo').innerHTML = '<strong>Nenhum disco escolhido</strong><span>Escolha um na estante.</span>'; }
+    if (sleeveDisc && sleeveDisc.id === id) { sleeveDisc = null; $('#sleeve').classList.add('empty'); $('#coverFront').innerHTML = ''; $('#coverBack').innerHTML = ''; $('#sleeveTools').hidden = true; $('#sleeveInfo').innerHTML = '<strong>Nenhum disco escolhido</strong><span>Escolha um na estante.</span>'; }
     renderShelf(); return;
   }
   const b = e.target.closest('[data-id]');
@@ -622,6 +665,7 @@ $('#formAdd').addEventListener('submit', e => {
       ladoB: parseSide(f.get('ladoB'), 'Lado B'),
     };
     const capa = f.get('capa').trim(); if (capa) d.capa = capa;
+    const contra = f.get('contracapa').trim(); if (contra) d.contracapa = contra;
     if (!d.ladoA.length) throw new Error('Coloque pelo menos uma faixa no Lado A.');
     myDiscs.push(d); saveMine(); renderShelf(); selectDisc(d);
     e.target.reset(); dlgAdd.close();

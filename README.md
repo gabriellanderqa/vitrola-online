@@ -28,6 +28,8 @@ ou use GitHub Pages ou Vercel.
 - **Tocar:** "Baixar agulha", clique numa faixa ou clique direto nos sulcos do
   disco (mais perto da borda é o começo do lado; mais perto do rótulo, o fim).
 - **Virar disco:** troca entre Lado A e Lado B.
+- **Contracapa:** "Ver contracapa" vira a capa; "Ampliar" (ou clicar na
+  contracapa) mostra em tamanho grande.
 - **Volumes:** "Música" controla o YouTube; "Chiado" controla o ruído do vinil.
 
 ## Adicionar discos
@@ -52,14 +54,17 @@ guardados só neste navegador. Use "Exportar biblioteca" e cole o resultado em
   "artista": "Artista",
   "cores": ["#e4572e", "#f2b134", "#1b998b"],
   "estilo": "sol",
-  "capa": "https://link-opcional-da-imagem.jpg",
+  "capa": "capas/meu-disco-frente.jpg",
+  "contracapa": "capas/meu-disco-verso.jpg",
   "ladoA": [ { "titulo": "Faixa", "artista": "Artista", "id": "ID_DO_VIDEO" } ],
   "ladoB": [ ]
 }
 ```
 
-`estilo` pode ser `sol`, `listras`, `circulos` ou `ondas`: é a capa desenhada
-quando não há `capa`.
+`capa` e `contracapa` são opcionais e aceitam um link ou uma imagem da pasta
+`capas/`. Sem `capa`, o site desenha uma usando `estilo` (`sol`, `listras`,
+`circulos` ou `ondas`) e as `cores`; sem `contracapa`, desenha uma com a lista
+de faixas. A segunda cor de `cores` é a do rótulo do disco.
 
 Dica: no YouTube Music, as versões "faixa de arte" dos canais "Artista – Topic"
 mostram só a capa do álbum, o que fica ótimo na TV.

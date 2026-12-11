@@ -24,11 +24,18 @@
       <div class="vinyl" id="sleeveVinyl" title="Arraste até a vitrola (ou clique)" tabindex="0" role="button" aria-label="Colocar o disco na vitrola">
         <div class="vinyl-label" id="sleeveLabel"></div>
       </div>
-      <div class="cover" id="sleeveCover"></div>
+      <div class="cover" id="sleeveCover">
+        <div class="face front" id="coverFront"></div>
+        <div class="face back" id="coverBack"></div>
+      </div>
     </div>
     <div class="sleeve-info" id="sleeveInfo">
       <strong>Nenhum disco escolhido</strong>
       <span>Escolha um na estante lá embaixo.</span>
+    </div>
+    <div class="sleeve-tools" id="sleeveTools" hidden>
+      <button type="button" id="btnTurnCover">Ver contracapa</button>
+      <button type="button" id="btnZoom">Ampliar</button>
     </div>
   </section>
 
@@ -176,7 +183,7 @@
     </div>
   </div>
   <div class="shelf" id="shelf"></div>
-  <p class="note">Os discos de exemplo são coletâneas montadas com vídeos oficiais do YouTube. As capas são desenhadas pelo próprio site.</p>
+  <p class="note">As faixas tocam pelos vídeos oficiais do YouTube. As coletâneas de exemplo têm capas desenhadas pelo próprio site.</p>
 </section>
 
 <!-- Arrasto -->
@@ -204,7 +211,10 @@
         </select>
       </label>
     </div>
-    <label>Imagem da capa (link, opcional) <input name="capa" type="url" placeholder="https://..."></label>
+    <div class="row">
+      <label>Imagem da capa (link, opcional) <input name="capa" type="url" placeholder="https://..."></label>
+      <label>Imagem da contracapa (link, opcional) <input name="contracapa" type="url" placeholder="https://..."></label>
+    </div>
     <label>Lado A <textarea name="ladoA" rows="4" required placeholder="Ela Partiu | https://music.youtube.com/watch?v=syqJAgTQdlU"></textarea></label>
     <label>Lado B <textarea name="ladoB" rows="4" placeholder="https://www.youtube.com/watch?v=..."></textarea></label>
     <p class="err" id="addErr"></p>
@@ -213,6 +223,15 @@
       <button type="submit" class="primary">Guardar na estante</button>
     </div>
   </form>
+</dialog>
+
+<!-- Janela: capa ampliada -->
+<dialog id="dlgZoom" class="zoom">
+  <div class="zoom-art" id="zoomArt"></div>
+  <div class="dlg-actions">
+    <button type="button" id="zoomTurn">Virar</button>
+    <button type="button" class="primary" id="zoomClose">Fechar</button>
+  </div>
 </dialog>
 
 <!-- Janela: exportar -->
