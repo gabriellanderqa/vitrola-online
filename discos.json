@@ -1,0 +1,76 @@
+{
+  "discos": [
+    {
+      "id": "tropicalia",
+      "titulo": "Tropicália & Cia.",
+      "artista": "Coletânea MPB",
+      "ano": "1967–1976",
+      "cores": ["#f2b134", "#e4572e", "#1b998b"],
+      "estilo": "sol",
+      "ladoA": [
+        { "titulo": "Ela Partiu", "artista": "Tim Maia", "id": "syqJAgTQdlU" },
+        { "titulo": "Mas Que Nada", "artista": "Jorge Ben Jor", "id": "rd3LEsKIjNI" },
+        { "titulo": "Expresso 2222", "artista": "Gilberto Gil", "id": "1nOaAoa1bWA" }
+      ],
+      "ladoB": [
+        { "titulo": "O Leãozinho", "artista": "Caetano Veloso & Maria Gadú", "id": "A1WDI3vmbVI" },
+        { "titulo": "Preta Pretinha", "artista": "Novos Baianos", "id": "awMgzlojvLw" },
+        { "titulo": "Chega de Saudade", "artista": "Gal Costa", "id": "7ErQv8vwStk" }
+      ]
+    },
+    {
+      "id": "samba",
+      "titulo": "Roda de Samba",
+      "artista": "Coletânea Samba & Canção",
+      "ano": "1970–1979",
+      "cores": ["#2d6a4f", "#f4d35e", "#ee6c4d"],
+      "estilo": "circulos",
+      "ladoA": [
+        { "titulo": "O Mundo É Um Moinho", "artista": "Cartola", "id": "8NeTh9tAFLA" },
+        { "titulo": "Foi Um Rio Que Passou Em Minha Vida", "artista": "Paulinho da Viola", "id": "DFBBy0RY8p0" },
+        { "titulo": "O Mar Serenou", "artista": "Clara Nunes", "id": "drGewMyo00A" }
+      ],
+      "ladoB": [
+        { "titulo": "Construção", "artista": "Chico Buarque", "id": "suia_i5dEZc" },
+        { "titulo": "Vou Festejar", "artista": "Beth Carvalho", "id": "KmUe9VYxJYQ" },
+        { "titulo": "Como Nossos Pais", "artista": "Elis Regina", "id": "HB_H1KgpDoc" }
+      ]
+    },
+    {
+      "id": "rock",
+      "titulo": "Rock de Estádio",
+      "artista": "Coletânea Rock",
+      "ano": "1975–1991",
+      "cores": ["#d62828", "#111111", "#f7f7f2"],
+      "estilo": "listras",
+      "ladoA": [
+        { "titulo": "Bohemian Rhapsody", "artista": "Queen", "id": "fJ9rUzIMcZQ" },
+        { "titulo": "Another One Bites the Dust", "artista": "Queen", "id": "rY0WxgSXdEE" },
+        { "titulo": "Sweet Child O' Mine", "artista": "Guns N' Roses", "id": "1w7OgIMMRc4" }
+      ],
+      "ladoB": [
+        { "titulo": "Smells Like Teen Spirit", "artista": "Nirvana", "id": "hTWKbfoikeg" },
+        { "titulo": "The Final Countdown", "artista": "Europe", "id": "9jK-NcRmVcw" },
+        { "titulo": "Eye of the Tiger", "artista": "Survivor", "id": "btPJPFnesV4" }
+      ]
+    },
+    {
+      "id": "anos80",
+      "titulo": "Pista Anos 80",
+      "artista": "Coletânea Pop & Disco",
+      "ano": "1978–1987",
+      "cores": ["#ff4f8b", "#3a0ca3", "#4cc9f0"],
+      "estilo": "ondas",
+      "ladoA": [
+        { "titulo": "Take On Me", "artista": "a-ha", "id": "djV11Xbc914" },
+        { "titulo": "Billie Jean", "artista": "Michael Jackson", "id": "Zi_XLOBDo_Y" },
+        { "titulo": "Girls Just Want to Have Fun", "artista": "Cyndi Lauper", "id": "PIb6AZdTr-A" }
+      ],
+      "ladoB": [
+        { "titulo": "September", "artista": "Earth, Wind & Fire", "id": "Gs069dndIYk" },
+        { "titulo": "Livin' On A Prayer", "artista": "Bon Jovi", "id": "lDK9QqIzhwk" },
+        { "titulo": "Never Gonna Give You Up", "artista": "Rick Astley", "id": "dQw4w9WgXcQ" }
+      ]
+    }
+  ]
+}

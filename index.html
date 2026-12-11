@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrola</title>
+<meta name="description" content="Uma vitrola virtual: escolha um disco na estante, tire da capa, coloque no prato e baixe a agulha para ouvir com chiado de vinil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>Vitrola</h1>
+  <p>Escolha um disco na estante, arraste o vinil até o prato e baixe a agulha.</p>
+</header>
+
+<main class="stage">
+  <!-- Capa do disco escolhido -->
+  <section class="sleeve-area" aria-label="Disco escolhido">
+    <div class="sleeve" id="sleeve">
+      <div class="vinyl" id="sleeveVinyl" title="Arraste até a vitrola (ou clique)" tabindex="0" role="button" aria-label="Colocar o disco na vitrola">
+        <div class="vinyl-label" id="sleeveLabel"></div>
+      </div>
+      <div class="cover" id="sleeveCover"></div>
+    </div>
+    <div class="sleeve-info" id="sleeveInfo">
+      <strong>Nenhum disco escolhido</strong>
+      <span>Escolha um na estante lá embaixo.</span>
+    </div>
+  </section>
+
+  <!-- Vitrola -->
+  <section class="deck" aria-label="Vitrola">
+    <div class="turntable" id="turntable">
+      <svg id="tt" viewBox="0 0 520 400" role="img" aria-label="Toca-discos">
+        <defs>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8a5530"/>
+            <stop offset=".5" stop-color="#6b3f22"/>
+            <stop offset="1" stop-color="#4e2c17"/>
+          </linearGradient>
+          <pattern id="grain" width="520" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 7 Q130 2 260 8 T520 6" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.2"/>
+          </pattern>
+          <radialGradient id="metal" cx=".35" cy=".3" r=".8">
+            <stop offset="0" stop-color="#f4f4f4"/>
+            <stop offset=".6" stop-color="#a9a9a9"/>
+            <stop offset="1" stop-color="#6d6d6d"/>
+          </radialGradient>
+          <radialGradient id="sheen" cx="0" cy="0" r="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".55" stop-color="#fff" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+        </defs>
+
+        <!-- Base de madeira -->
+        <rect x="0" y="0" width="520" height="400" rx="18" fill="url(#wood)"/>
+        <rect x="0" y="0" width="520" height="400" rx="18" fill="url(#grain)"/>
+        <rect x="8" y="8" width="504" height="384" rx="12" fill="none" stroke="#000" stroke-opacity=".25"/>
+
+        <!-- Prato (gira) -->
+        <circle cx="205" cy="200" r="182" fill="#000" opacity=".35" filter="url(#soft)"/>
+        <g id="platter">
+          <circle cx="205" cy="200" r="178" fill="#b9b9b9"/>
+          <circle cx="205" cy="200" r="174" fill="#2a2a2a"/>
+          <g id="strobe"></g>
+          <g id="record" opacity="0">
+            <circle cx="205" cy="200" r="170" fill="#0d0d0d"/>
+            <g id="grooves"></g>
+            <circle id="labelBg" cx="205" cy="200" r="55" fill="#e4572e"/>
+            <circle cx="205" cy="200" r="52" fill="none" stroke="#000" stroke-opacity=".2"/>
+            <text id="labelTitle" x="205" y="182" text-anchor="middle" class="lbl-t">—</text>
+            <text id="labelArtist" x="205" y="230" text-anchor="middle" class="lbl-s">—</text>
+            <text id="labelSide" x="230" y="204" text-anchor="middle" class="lbl-s">A</text>
+            <text x="178" y="204" text-anchor="middle" class="lbl-s">33⅓</text>
+          </g>
+        </g>
+        <!-- Reflexos (não giram) -->
+        <g id="sheenGroup" opacity="0" pointer-events="none">
+          <path d="M205 200 L130 48 A170 170 0 0 1 190 31 Z" fill="url(#sheen)" opacity=".18"/>
+          <path d="M205 200 L280 352 A170 170 0 0 1 220 369 Z" fill="url(#sheen)" opacity=".14"/>
+        </g>
+        <circle cx="205" cy="200" r="4" fill="url(#metal)"/>
+
+        <!-- Zona clicável para posicionar a agulha -->
+        <circle id="hit" cx="205" cy="200" r="170" fill="transparent"/>
+
+        <!-- Descanso do braço -->
+        <rect x="430" y="246" width="20" height="14" rx="3" fill="#222"/>
+
+        <!-- Braço (sombra + braço) -->
+        <g id="armShadow" opacity=".45" filter="url(#soft)">
+          <g id="armShadowRot">
+            <line x1="440" y1="70" x2="440" y2="300" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+            <rect x="431" y="292" width="18" height="34" rx="4" fill="#000"/>
+          </g>
+        </g>
+        <circle cx="440" cy="70" r="30" fill="#1f1f1f"/>
+        <circle cx="440" cy="70" r="24" fill="url(#metal)"/>
+        <g id="arm">
+          <rect x="428" y="12" width="24" height="30" rx="5" fill="#2b2b2b"/>
+          <rect x="430" y="14" width="20" height="10" rx="3" fill="#555"/>
+          <line x1="440" y1="40" x2="440" y2="300" stroke="#dcdcdc" stroke-width="6" stroke-linecap="round"/>
+          <line x1="438.5" y1="40" x2="438.5" y2="298" stroke="#fff" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="431" y="292" width="18" height="34" rx="4" fill="#2b2b2b"/>
+          <rect x="447" y="300" width="14" height="4" rx="2" fill="#bbb"/>
+          <circle cx="440" cy="320" r="2" fill="#f2b134"/>
+          <circle cx="440" cy="70" r="9" fill="#333"/>
+        </g>
+
+        <!-- Detalhes -->
+        <circle id="led" cx="40" cy="372" r="5" fill="#3a1010"/>
+        <text x="54" y="376" class="plate">33⅓ RPM</text>
+        <text x="500" y="384" text-anchor="end" class="plate">VITROLA</text>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <button id="btnMotor" type="button">Ligar motor</button>
+      <button id="btnNeedle" type="button" class="primary">Baixar agulha</button>
+      <button id="btnFlip" type="button">Virar disco</button>
+      <button id="btnEject" type="button">Devolver à capa</button>
+    </div>
+
+    <div class="mixer">
+      <label>Música <input id="volMusic" type="range" min="0" max="100" value="80"></label>
+      <label>Chiado <input id="volCrackle" type="range" min="0" max="100" value="45"></label>
+    </div>
+
+    <div class="tracks">
+      <div class="tracks-head">
+        <strong id="sideTitle">Lado A</strong>
+        <span id="sideHint">Clique numa faixa ou nos sulcos do disco</span>
+      </div>
+      <ol id="trackList"></ol>
+    </div>
+  </section>
+
+  <!-- TV antiga com o player do YouTube -->
+  <section class="tv-area" aria-label="Televisão">
+    <div class="tv">
+      <div class="tv-antenna"><span></span><span></span></div>
+      <div class="tv-body">
+        <div class="tv-screen">
+          <div id="player"></div>
+          <canvas id="static" width="96" height="72" aria-hidden="true"></canvas>
+          <div class="tv-msg" id="tvMsg">Sem sinal</div>
+        </div>
+        <div class="tv-panel">
+          <span class="knob"></span>
+          <span class="knob small"></span>
+          <span class="tv-led" id="tvLed"></span>
+          <span class="speaker"></span>
+        </div>
+      </div>
+      <div class="tv-legs"><span></span><span></span></div>
+    </div>
+    <div class="now" id="now" aria-live="polite">A TV liga quando a agulha encostar no disco.</div>
+  </section>
+</main>
+
+<!-- Estante -->
+<section class="shelf-area" aria-label="Estante de discos">
+  <div class="shelf-head">
+    <h2>Estante</h2>
+    <div class="shelf-actions">
+      <button id="btnAdd" type="button">Adicionar disco</button>
+      <button id="btnExport" type="button">Exportar biblioteca</button>
+    </div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <p class="note">Os discos de exemplo são coletâneas montadas com vídeos oficiais do YouTube. As capas são desenhadas pelo próprio site.</p>
+</section>
+
+<!-- Arrasto -->
+<div class="vinyl floating" id="floating" hidden><div class="vinyl-label" id="floatingLabel"></div></div>
+
+<!-- Janela: adicionar disco -->
+<dialog id="dlgAdd">
+  <form id="formAdd" method="dialog">
+    <h3>Adicionar disco</h3>
+    <p class="help">Abra cada música no YouTube ou no YouTube Music e copie o link. Uma faixa por linha, no formato <code>Nome da música | link</code>. O nome é opcional.</p>
+    <div class="row">
+      <label>Título do disco <input name="titulo" required maxlength="60"></label>
+      <label>Artista <input name="artista" maxlength="60"></label>
+    </div>
+    <div class="row">
+      <label>Cor 1 <input name="c1" type="color" value="#e4572e"></label>
+      <label>Cor 2 <input name="c2" type="color" value="#f2b134"></label>
+      <label>Cor 3 <input name="c3" type="color" value="#1b998b"></label>
+      <label>Estilo da capa
+        <select name="estilo">
+          <option value="sol">Sol</option>
+          <option value="listras">Listras</option>
+          <option value="circulos">Círculos</option>
+          <option value="ondas">Ondas</option>
+        </select>
+      </label>
+    </div>
+    <label>Imagem da capa (link, opcional) <input name="capa" type="url" placeholder="https://..."></label>
+    <label>Lado A <textarea name="ladoA" rows="4" required placeholder="Ela Partiu | https://music.youtube.com/watch?v=syqJAgTQdlU"></textarea></label>
+    <label>Lado B <textarea name="ladoB" rows="4" placeholder="https://www.youtube.com/watch?v=..."></textarea></label>
+    <p class="err" id="addErr"></p>
+    <div class="dlg-actions">
+      <button type="button" id="addCancel">Cancelar</button>
+      <button type="submit" class="primary">Guardar na estante</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Janela: exportar -->
+<dialog id="dlgExport">
+  <h3>Sua biblioteca</h3>
+  <p class="help">Para deixar os discos fixos no site, cole este conteúdo no arquivo <code>discos.json</code>.</p>
+  <textarea id="exportText" rows="14" readonly></textarea>
+  <div class="dlg-actions">
+    <button type="button" id="exportCopy">Copiar</button>
+    <button type="button" class="primary" id="exportClose">Fechar</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
