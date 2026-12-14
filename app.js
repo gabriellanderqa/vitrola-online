@@ -437,7 +437,7 @@ async function nextTrack() {
   S.playing = false;
   if (S.idx + 1 < n) {
     armTarget = armFor(radiusAt((S.idx + 1) / n));
-    await wait(1600); if (op !== S.op || !S.needle) return;   // intervalo entre faixas
+    await wait(S.disc.semPausa ? 0 : 1600); if (op !== S.op || !S.needle) return;   // intervalo entre faixas (álbuns com faixas emendadas não têm)
     loadTrack(S.idx + 1, 0);
   } else {
     // sulco final: fica girando com chiado e depois o braço volta

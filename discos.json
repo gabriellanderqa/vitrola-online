@@ -187,6 +187,65 @@
       ]
     },
     {
+      "id": "pink-floyd-dark-side-of-the-moon",
+      "titulo": "The Dark Side Of The Moon",
+      "artista": "Pink Floyd",
+      "ano": "1973",
+      "cores": [
+        "#0b0b0b",
+        "#1f6fd1",
+        "#e93a2f"
+      ],
+      "estilo": "listras",
+      "semPausa": true,
+      "capa": "capas/pink-floyd-dark-side-frente.jpg",
+      "contracapa": "capas/pink-floyd-dark-side-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "Speak To Me",
+          "id": "FEacDWPWfJU"
+        },
+        {
+          "titulo": "Breathe (In The Air)",
+          "id": "jcz0YxYl6Ac"
+        },
+        {
+          "titulo": "On The Run",
+          "id": "G0wOOlwXLgA"
+        },
+        {
+          "titulo": "Time",
+          "id": "yl-Ms_ek-kE"
+        },
+        {
+          "titulo": "The Great Gig In The Sky",
+          "id": "2PMnJ_Luk_o"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Money",
+          "id": "2aW7HweAf3o"
+        },
+        {
+          "titulo": "Us And Them",
+          "id": "HoLhKJuGhK0"
+        },
+        {
+          "titulo": "Any Colour You Like",
+          "id": "l8pEjmZVx3k"
+        },
+        {
+          "titulo": "Brain Damage",
+          "id": "QFdkM40KOhE"
+        },
+        {
+          "titulo": "Eclipse",
+          "id": "7-mFsGm1uvQ"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
