@@ -141,6 +141,52 @@
       ]
     },
     {
+      "id": "alice-in-chains-jar-of-flies",
+      "titulo": "Jar Of Flies",
+      "artista": "Alice In Chains",
+      "ano": "1994 (edição de 30 anos, 2024)",
+      "cores": [
+        "#2a0d08",
+        "#e0692a",
+        "#b3151b"
+      ],
+      "estilo": "circulos",
+      "capa": "capas/alice-in-chains-jar-of-flies-frente.jpg",
+      "contracapa": "capas/alice-in-chains-jar-of-flies-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "Rotten Apple",
+          "id": "LDOApsYhtrk"
+        },
+        {
+          "titulo": "Nutshell",
+          "id": "G23iLGhh9lo"
+        },
+        {
+          "titulo": "I Stay Away",
+          "id": "ODTv9Lt5WYs"
+        },
+        {
+          "titulo": "No Excuses",
+          "id": "r80HF68KM8g"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Whale & Wasp",
+          "id": "zGQuYs53PN4"
+        },
+        {
+          "titulo": "Don't Follow",
+          "id": "2SVR6Y4Gs28"
+        },
+        {
+          "titulo": "Swing On This",
+          "id": "Qs-NrNEJH2s"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
