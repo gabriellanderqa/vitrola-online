@@ -111,6 +111,12 @@ dialog.zoom{width:min(760px,calc(100% - 24px));padding:16px}
 #record.flip{animation:flip .9s ease-in-out}
 #record{transform-box:fill-box;transform-origin:center}
 @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+#record.swap{animation:swap 1.25s ease-in-out}
+@keyframes swap{0%{transform:none;opacity:1}45%{transform:translate(-60%,-10%) scale(.9);opacity:0}55%{transform:translate(-60%,-10%) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.side-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.side-tabs:empty{display:none}
+.side-tabs button{min-height:36px;padding:0 12px;font-size:14px}
+.side-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .mixer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;color:var(--muted);font-size:14px}

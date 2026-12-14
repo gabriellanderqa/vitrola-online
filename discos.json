@@ -67,6 +67,80 @@
       ]
     },
     {
+      "id": "jamiroquai-travelling-without-moving",
+      "titulo": "Travelling Without Moving",
+      "artista": "Jamiroquai",
+      "ano": "1996 (LP duplo, edição 2017)",
+      "cores": [
+        "#1d2a3a",
+        "#f2c230",
+        "#c8102e"
+      ],
+      "estilo": "listras",
+      "capa": "capas/jamiroquai-travelling-frente.jpg",
+      "contracapa": "capas/jamiroquai-travelling-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "Virtual Insanity",
+          "id": "4JkIs37a2JE"
+        },
+        {
+          "titulo": "Cosmic Girl",
+          "id": "D-NvQ6VJYtE"
+        },
+        {
+          "titulo": "Use The Force",
+          "id": "DEO1w1YPnoQ"
+        },
+        {
+          "titulo": "Everyday",
+          "id": "nBUxr7uiLR0"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Alright",
+          "id": "9kXiLeBXzG4"
+        },
+        {
+          "titulo": "High Times",
+          "id": "wNjPjh6oIFI"
+        },
+        {
+          "titulo": "Drifting Along",
+          "id": "xEa1Zxeqauo"
+        },
+        {
+          "titulo": "Didjerama",
+          "id": "9q-UHJXQxXk"
+        }
+      ],
+      "ladoC": [
+        {
+          "titulo": "Didjital Vibrations",
+          "id": "TXah7y6XVxg"
+        },
+        {
+          "titulo": "Travelling Without Moving",
+          "id": "3WA6Y5uJB7g"
+        },
+        {
+          "titulo": "You Are My Love",
+          "id": "tT87t6bAL34"
+        },
+        {
+          "titulo": "Spend A Lifetime",
+          "id": "dwEdWXje50I"
+        }
+      ],
+      "ladoD": [
+        {
+          "titulo": "Funktion (Ruff Mix)",
+          "id": "VTpHM_bkuks"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",

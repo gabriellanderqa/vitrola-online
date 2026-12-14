@@ -85,11 +85,18 @@ let baseDiscs = [], myDiscs = [];
 function loadMine() { try { myDiscs = JSON.parse(localStorage.getItem(STORE) || '[]'); } catch (e) { myDiscs = []; } }
 function saveMine() { try { localStorage.setItem(STORE, JSON.stringify(myDiscs)); } catch (e) {} }
 const allDiscs = () => [...baseDiscs, ...myDiscs];
-const sideTracks = (d, s) => (s === 'B' ? d.ladoB : d.ladoA) || [];
+const SIDES = ['A', 'B', 'C', 'D'];            // disco 1: A/B · disco 2 (LP duplo): C/D
+const OTHER = { A: 'B', B: 'A', C: 'D', D: 'C' };
+const sideTracks = (d, s) => d['lado' + s] || [];
+const sidesOf = d => SIDES.filter(s => s === 'A' || s === 'B' || sideTracks(d, s).length);
+const lpOf = s => (s === 'C' || s === 'D') ? 2 : 1;
 
 function normalize(d) {
   const fix = arr => (arr || []).map(t => typeof t === 'string' ? { id: ytId(t) } : { ...t, id: ytId(t.id || t.link) }).filter(t => t.id);
-  return { ...d, ladoA: fix(d.ladoA), ladoB: fix(d.ladoB) };
+  const out = { ...d };
+  for (const s of SIDES) if (d['lado' + s]) out['lado' + s] = fix(d['lado' + s]);
+  out.ladoA = out.ladoA || []; out.ladoB = out.ladoB || [];
+  return out;
 }
 
 function renderShelf() {
@@ -111,11 +118,14 @@ function backSVG(d) {
   let y = 30, out = `<rect width="200" height="200" fill="${esc(a)}"/><rect x="0" y="0" width="200" height="6" fill="${esc(b)}"/>` +
     `<text x="14" y="${y}" font-family="DM Serif Display, Georgia, serif" font-size="16" fill="${fg}">${esc(cut(d.titulo))}</text>`;
   y += 13; out += `<text x="14" y="${y}" font-family="Work Sans, sans-serif" font-size="8" fill="${fg}" fill-opacity=".75">${esc(cut(d.artista))}${d.ano ? ' · ' + esc(d.ano) : ''}</text>`;
-  for (const [side, list] of [['A', d.ladoA || []], ['B', d.ladoB || []]]) {
-    if (!list.length) continue;
-    y += 18; out += `<text x="14" y="${y}" font-family="Work Sans, sans-serif" font-size="8" font-weight="600" fill="${fg}">LADO ${side}</text>`;
-    list.slice(0, 8).forEach((t, i) => { y += 11; out += `<text x="14" y="${y}" font-family="Work Sans, sans-serif" font-size="8" fill="${fg}" fill-opacity=".9">${i + 1}. ${esc(cut(t.titulo || 'Faixa ' + (i + 1)))}</text>`; });
-  }
+  const top = y, sides = sidesOf(d).filter(s => sideTracks(d, s).length), two = sides.length > 2;
+  sides.forEach((side, k) => {
+    const x = two && k >= 2 ? 106 : 14;
+    if (two && k === 2) y = top;
+    const list = sideTracks(d, side);
+    y += 18; out += `<text x="${x}" y="${y}" font-family="Work Sans, sans-serif" font-size="8" font-weight="600" fill="${fg}">LADO ${side}</text>`;
+    list.slice(0, 8).forEach((t, i) => { y += 11; out += `<text x="${x}" y="${y}" font-family="Work Sans, sans-serif" font-size="8" fill="${fg}" fill-opacity=".9">${i + 1}. ${esc(two ? (t.titulo || 'Faixa ' + (i + 1)).slice(0, 17) : cut(t.titulo || 'Faixa ' + (i + 1)))}</text>`; });
+  });
   return `<svg viewBox="0 0 200 200" aria-hidden="true">${out}</svg>`;
 }
 
@@ -176,10 +186,11 @@ function drawLabel() {
   const fg = textOn(col);
   for (const id of ['#labelTitle', '#labelArtist', '#labelSide']) $(id).style.fill = fg;
   const t = S.disc.titulo || '';
-  $('#labelTitle').textContent = t.length > 16 ? t.slice(0, 15) + '…' : t;
+  $('#labelTitle').textContent = t.length > 14 ? t.slice(0, 13).trim() + '…' : t;
   const a = S.disc.artista || '';
   $('#labelArtist').textContent = a.length > 22 ? a.slice(0, 21) + '…' : a;
   $('#labelSide').textContent = 'LADO ' + S.side;
+  $('#labelLp').textContent = sidesOf(S.disc).length > 2 ? 'DISCO ' + lpOf(S.side) : '33⅓';
 }
 
 let platAng = 0, platVel = 0, armAng = 0, armTarget = 0, lift = 1, liftTarget = 1, armWaiters = [];
@@ -435,7 +446,9 @@ async function nextTrack() {
     showNow(`fim do lado ${S.side}`);
     await wait(6000); if (op !== S.op) return;
     parkArm(); tvOn(false);
-    $('#now').innerHTML = `<strong>Fim do lado ${S.side}</strong>Clique em "Virar disco" para ouvir o outro lado.`;
+    const nxt = sidesOf(S.disc)[sidesOf(S.disc).indexOf(S.side) + 1];
+    const tip = nxt && lpOf(nxt) !== lpOf(S.side) ? `Escolha o Lado ${nxt} para colocar o disco ${lpOf(nxt)}.` : 'Clique em "Virar disco" para ouvir o outro lado.';
+    $('#now').innerHTML = `<strong>Fim do lado ${S.side}</strong>${tip}`;
   }
 }
 
@@ -485,19 +498,23 @@ function ejectNow(motorOff = true) {
   updateSleeve(); renderTracks(); syncButtons(); showNow();
 }
 
-async function flipDisc() {
-  if (!S.disc) return;
+// vira o disco (mesmo LP) ou troca pelo outro LP de um álbum duplo
+async function goToSide(side) {
+  if (!S.disc || side === S.side) return;
   parkArm();
   if (player && player.stopVideo) player.stopVideo();
   tvOn(false);
+  const anim = lpOf(side) === lpOf(S.side) ? 'flip' : 'swap';
   const rec = $('#record');
-  rec.classList.remove('flip'); void rec.getBoundingClientRect(); rec.classList.add('flip');
-  await wait(450);
-  S.side = S.side === 'A' ? 'B' : 'A'; S.idx = 0; S.loadedId = null;
+  rec.classList.remove('flip', 'swap'); void rec.getBoundingClientRect(); rec.classList.add(anim);
+  await wait(anim === 'flip' ? 450 : 600);
+  S.side = side; S.idx = 0; S.loadedId = null;
   drawGrooves(); drawLabel(); renderTracks();
-  $('#now').innerHTML = `<strong>Lado ${S.side}</strong>Baixe a agulha para começar.`;
-  await wait(500); rec.classList.remove('flip');
+  const lp = sidesOf(S.disc).length > 2 ? `Disco ${lpOf(side)}, lado ${side}` : `Lado ${side}`;
+  $('#now').innerHTML = `<strong>${lp}</strong>Baixe a agulha para começar.`;
+  await wait(anim === 'flip' ? 500 : 650); rec.classList.remove(anim);
 }
+const flipDisc = () => S.disc && goToSide(OTHER[S.side]);
 
 /* ---------- Arrastar o vinil da capa ---------- */
 (() => {
@@ -579,7 +596,8 @@ $('#hit').addEventListener('click', e => {
 /* ---------- Lista de faixas e botões ---------- */
 function renderTracks() {
   const list = $('#trackList');
-  $('#sideTitle').textContent = S.disc ? `${S.disc.titulo} · Lado ${S.side}` : 'Faixas';
+  $('#sideTitle').textContent = S.disc ? (sidesOf(S.disc).length > 2 ? `${S.disc.titulo} · Disco ${lpOf(S.side)}` : S.disc.titulo) : 'Faixas';
+  $('#sideTabs').innerHTML = S.disc ? sidesOf(S.disc).map(s => `<button type="button" data-side="${s}" aria-pressed="${s === S.side}">Lado ${s}</button>`).join('') : '';
   $('#sideHint').textContent = S.disc ? 'Clique numa faixa ou nos sulcos do disco' : '';
   if (!S.disc) { list.innerHTML = '<li class="empty">Nenhum disco na vitrola.</li>'; return; }
   const tr = sideTracks(S.disc, S.side);
@@ -589,6 +607,10 @@ function renderTracks() {
       <span><span class="t">${esc(t.titulo || 'Faixa ' + (i + 1))}</span><span class="a">${esc(t.artista || S.disc.artista || '')}</span></span>
     </button></li>`).join('') : '<li class="empty">Este lado não tem faixas.</li>';
 }
+$('#sideTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-side]');
+  if (b) goToSide(b.dataset.side);
+});
 $('#trackList').addEventListener('click', e => {
   const b = e.target.closest('button[data-i]');
   if (b) dropNeedle({ idx: +b.dataset.i, frac: 0 });

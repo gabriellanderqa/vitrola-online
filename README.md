@@ -61,6 +61,10 @@ guardados só neste navegador. Use "Exportar biblioteca" e cole o resultado em
 }
 ```
 
+Para um **LP duplo**, acrescente `ladoC` e `ladoD` (o segundo disco). Os
+botões "Lado A/B/C/D" trocam de lado, e "Virar disco" vira o disco que está
+no prato.
+
 `capa` e `contracapa` são opcionais e aceitam um link ou uma imagem da pasta
 `capas/`. Sem `capa`, o site desenha uma usando `estilo` (`sol`, `listras`,
 `circulos` ou `ondas`) e as `cores`; sem `contracapa`, desenha uma com a lista
