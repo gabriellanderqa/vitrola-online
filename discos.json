@@ -246,6 +246,61 @@
       ]
     },
     {
+      "id": "michael-jackson-thriller",
+      "titulo": "Thriller",
+      "artista": "Michael Jackson",
+      "ano": "1982",
+      "cores": [
+        "#efe9df",
+        "#e46c1f",
+        "#1a1a1a"
+      ],
+      "estilo": "sol",
+      "capa": "capas/michael-jackson-thriller-frente.jpg",
+      "contracapa": "capas/michael-jackson-thriller-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "Wanna Be Startin' Somethin'",
+          "id": "1XMvPTFzgVU"
+        },
+        {
+          "titulo": "Baby Be Mine",
+          "id": "O3tnOVideSo"
+        },
+        {
+          "titulo": "The Girl Is Mine",
+          "id": "8GB9BULxZ8c",
+          "artista": "Michael Jackson & Paul McCartney"
+        },
+        {
+          "titulo": "Thriller",
+          "id": "4V90AmXnguw"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Beat It",
+          "id": "oRdxUFDoQe0"
+        },
+        {
+          "titulo": "Billie Jean",
+          "id": "Zi_XLOBDo_Y"
+        },
+        {
+          "titulo": "Human Nature",
+          "id": "ElN_4vUvTPs"
+        },
+        {
+          "titulo": "P.Y.T. (Pretty Young Thing)",
+          "id": "1ZZQuj6htF4"
+        },
+        {
+          "titulo": "The Lady In My Life",
+          "id": "cJLH5yXoqi8"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
