@@ -385,6 +385,69 @@
       ]
     },
     {
+      "id": "paramore-riot",
+      "titulo": "Riot!",
+      "artista": "Paramore",
+      "ano": "2007",
+      "cores": [
+        "#f4f1ea",
+        "#e8551f",
+        "#111111"
+      ],
+      "estilo": "listras",
+      "capa": "capas/paramore-riot-frente.jpg",
+      "contracapa": "capas/paramore-riot-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "For a Pessimist, I'm Pretty Optimistic",
+          "id": "B1o2UCLvD38"
+        },
+        {
+          "titulo": "That's What You Get",
+          "id": "1kz6hNDlEEg"
+        },
+        {
+          "titulo": "Hallelujah",
+          "id": "_TYlOXVdVcQ"
+        },
+        {
+          "titulo": "Misery Business",
+          "id": "aCyGvGEtOwc"
+        },
+        {
+          "titulo": "When It Rains",
+          "id": "u3IAybZOt-E"
+        },
+        {
+          "titulo": "Let the Flames Begin",
+          "id": "oHkuMMb2qRA"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Miracle",
+          "id": "Se-GYGtdbYM"
+        },
+        {
+          "titulo": "crushcrushcrush",
+          "id": "nQEduoil5GQ",
+          "oficial": false
+        },
+        {
+          "titulo": "We Are Broken",
+          "id": "tcckFDk9RQo"
+        },
+        {
+          "titulo": "Fences",
+          "id": "ybluEqQTpKk"
+        },
+        {
+          "titulo": "Born for This",
+          "id": "OFxpEFb7TtE"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
