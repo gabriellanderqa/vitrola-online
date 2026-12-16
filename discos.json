@@ -568,6 +568,96 @@
       ]
     },
     {
+      "id": "paramore-paramore",
+      "titulo": "Paramore",
+      "artista": "Paramore",
+      "ano": "2013 (LP duplo americano)",
+      "cores": [
+        "#1a1a1c",
+        "#d9542e",
+        "#f2ede4"
+      ],
+      "estilo": "sol",
+      "capa": "capas/paramore-paramore-frente.jpg",
+      "contracapa": "capas/paramore-paramore-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "Fast in My Car",
+          "id": "PaiOTGEnuJk"
+        },
+        {
+          "titulo": "Now",
+          "id": "G133kjKy91U"
+        },
+        {
+          "titulo": "Grow Up",
+          "id": "XeF_eRMTsuY"
+        },
+        {
+          "titulo": "Daydreaming",
+          "id": "euxXBvdrzxQ"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Interlude: Moving On",
+          "id": "_Xqcguy1YjI"
+        },
+        {
+          "titulo": "Ain't It Fun",
+          "id": "EFEmTsfFL5A"
+        },
+        {
+          "titulo": "Part II",
+          "id": "45Xzgma4LMk"
+        },
+        {
+          "titulo": "Last Hope",
+          "id": "yBatuRGZAmA"
+        }
+      ],
+      "ladoC": [
+        {
+          "titulo": "Still Into You",
+          "id": "OblL026SvD4"
+        },
+        {
+          "titulo": "Anklebiters",
+          "id": "4CWhPozi7Kg"
+        },
+        {
+          "titulo": "Interlude: Holiday",
+          "id": "AXTBNR09c34"
+        },
+        {
+          "titulo": "Proof",
+          "id": "5bPEnio7tuw"
+        },
+        {
+          "titulo": "Hate to See Your Heart Break",
+          "id": "Vd_0Hri6GWc"
+        }
+      ],
+      "ladoD": [
+        {
+          "titulo": "(One of Those) Crazy Girls",
+          "id": "5ZbKPERsjQs"
+        },
+        {
+          "titulo": "Interlude: I'm Not Angry Anymore",
+          "id": "nzjJMP4Psbk"
+        },
+        {
+          "titulo": "Be Alone",
+          "id": "FPUDb23CdZY"
+        },
+        {
+          "titulo": "Future",
+          "id": "4oScRBsOV6I"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
