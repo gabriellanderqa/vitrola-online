@@ -187,6 +187,7 @@ function drawLabel() {
   for (const id of ['#labelTitle', '#labelArtist', '#labelSide']) $(id).style.fill = fg;
   const t = S.disc.titulo || '';
   $('#labelTitle').textContent = t.length > 14 ? t.slice(0, 13).trim() + '…' : t;
+  $('#labelTitle').style.fontSize = $('#labelTitle').textContent.length > 11 ? '11px' : '';
   const a = S.disc.artista || '';
   $('#labelArtist').textContent = a.length > 22 ? a.slice(0, 21) + '…' : a;
   $('#labelSide').textContent = 'LADO ' + S.side;

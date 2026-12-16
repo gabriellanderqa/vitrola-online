@@ -506,6 +506,68 @@
       "contracapa": "capas/paramore-all-we-know-is-falling-verso.jpg"
     },
     {
+      "id": "paramore-brand-new-eyes",
+      "titulo": "Brand New Eyes",
+      "artista": "Paramore",
+      "ano": "2009 (LP americano de 2010)",
+      "cores": [
+        "#d9d6cf",
+        "#e9a23b",
+        "#2b2118"
+      ],
+      "estilo": "sol",
+      "capa": "capas/paramore-brand-new-eyes-frente.jpg",
+      "contracapa": "capas/paramore-brand-new-eyes-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "Careful",
+          "id": "f5howHv3F54"
+        },
+        {
+          "titulo": "Ignorance",
+          "id": "OH9A6tn_P6g"
+        },
+        {
+          "titulo": "Playing God",
+          "id": "iDy2wCQYSrU"
+        },
+        {
+          "titulo": "Brick by Boring Brick",
+          "id": "A63VwWz1ij0"
+        },
+        {
+          "titulo": "Turn It Off",
+          "id": "xrhfuHQTbdI"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "The Only Exception",
+          "id": "-J7J_IWUhls"
+        },
+        {
+          "titulo": "Feeling Sorry",
+          "id": "HWMomwOgYKk"
+        },
+        {
+          "titulo": "Looking Up",
+          "id": "By8xCnMkAQM"
+        },
+        {
+          "titulo": "Where the Lines Overlap",
+          "id": "blDjUkMA9oU"
+        },
+        {
+          "titulo": "Misguided Ghosts",
+          "id": "oGWeHPK3NC4"
+        },
+        {
+          "titulo": "All I Wanted",
+          "id": "W7nmB20qJv4"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
