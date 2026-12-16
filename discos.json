@@ -448,6 +448,63 @@
       ]
     },
     {
+      "id": "paramore-all-we-know-is-falling",
+      "titulo": "All We Know Is Falling",
+      "artista": "Paramore",
+      "ano": "2005",
+      "cores": [
+        "#0e3b4a",
+        "#c62828",
+        "#9fd3e0"
+      ],
+      "estilo": "ondas",
+      "capa": "capas/paramore-all-we-know-is-falling-frente.jpg",
+      "ladoA": [
+        {
+          "titulo": "All We Know",
+          "id": "4EHIpDcZvB0"
+        },
+        {
+          "titulo": "Pressure",
+          "id": "y-MaaxgdUT4"
+        },
+        {
+          "titulo": "Emergency",
+          "id": "mgJ8BZi3vTA"
+        },
+        {
+          "titulo": "Brighter",
+          "id": "e4miAlnuw8M"
+        },
+        {
+          "titulo": "Here We Go Again",
+          "id": "AJsqjRxtKhU"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Never Let This Go",
+          "id": "I6xM5UBJZW8"
+        },
+        {
+          "titulo": "Whoa",
+          "id": "oOj35ta7GQ8"
+        },
+        {
+          "titulo": "Conspiracy",
+          "id": "8LDOUFJVNmg"
+        },
+        {
+          "titulo": "Franklin",
+          "id": "gDr83jEA8f0"
+        },
+        {
+          "titulo": "My Heart",
+          "id": "3zMrL6N3GDA"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
