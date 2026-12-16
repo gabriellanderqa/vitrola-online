@@ -68,6 +68,9 @@ no prato.
 Use `"semPausa": true` em álbuns cujas faixas emendam uma na outra (como
 The Dark Side of the Moon): a agulha passa direto, sem o intervalo de chiado.
 
+Uma faixa com `"oficial": false` usa um vídeo enviado por fã (quando o canal
+oficial não tem a música disponível); serve para saber quais trocar depois.
+
 `capa` e `contracapa` são opcionais e aceitam um link ou uma imagem da pasta
 `capas/`. Sem `capa`, o site desenha uma usando `estilo` (`sol`, `listras`,
 `circulos` ou `ondas`) e as `cores`; sem `contracapa`, desenha uma com a lista

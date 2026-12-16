@@ -301,6 +301,90 @@
       ]
     },
     {
+      "id": "beatles-help",
+      "titulo": "Help!",
+      "artista": "The Beatles",
+      "ano": "1965 (Parlophone PCS 3071, estéreo)",
+      "cores": [
+        "#ffffff",
+        "#d9b44a",
+        "#2a6fb5"
+      ],
+      "estilo": "sol",
+      "capa": "capas/beatles-help-frente.jpg",
+      "contracapa": "capas/beatles-help-verso.jpg",
+      "ladoA": [
+        {
+          "titulo": "Help!",
+          "id": "2Q_ZzBGPdqE"
+        },
+        {
+          "titulo": "The Night Before",
+          "id": "R36GgI30p0U",
+          "oficial": false
+        },
+        {
+          "titulo": "You've Got To Hide Your Love Away",
+          "id": "aB1YlL5q2Os"
+        },
+        {
+          "titulo": "I Need You",
+          "id": "ScMskDr4_Qs",
+          "oficial": false
+        },
+        {
+          "titulo": "Another Girl",
+          "id": "HYO9BrOdVA0",
+          "oficial": false
+        },
+        {
+          "titulo": "You're Going To Lose That Girl",
+          "id": "sa3zYDkgux4",
+          "oficial": false
+        },
+        {
+          "titulo": "Ticket To Ride",
+          "id": "SyNt5zm3U_M"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Act Naturally",
+          "id": "x9_DG5KU5Wc",
+          "oficial": false
+        },
+        {
+          "titulo": "It's Only Love",
+          "id": "xZqFj2EYQ5M",
+          "oficial": false
+        },
+        {
+          "titulo": "You Like Me Too Much",
+          "id": "HGmPoUxeGv0",
+          "oficial": false
+        },
+        {
+          "titulo": "Tell Me What You See",
+          "id": "N2hMyVpqOag",
+          "oficial": false
+        },
+        {
+          "titulo": "I've Just Seen A Face",
+          "id": "EzmFACIWl20",
+          "oficial": false
+        },
+        {
+          "titulo": "Yesterday",
+          "id": "dLmreu9D7-0"
+        },
+        {
+          "titulo": "Dizzy Miss Lizzy",
+          "id": "8CsoxqOhhOY",
+          "oficial": false
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
