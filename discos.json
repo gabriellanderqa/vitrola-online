@@ -658,6 +658,71 @@
       ]
     },
     {
+      "id": "cartola-1974",
+      "titulo": "Cartola",
+      "artista": "Cartola",
+      "ano": "1974",
+      "cores": [
+        "#f2efe8",
+        "#e9e2cf",
+        "#141414"
+      ],
+      "estilo": "listras",
+      "capa": "capas/cartola-1974-frente.jpg",
+      "ladoA": [
+        {
+          "titulo": "Disfarça e Chora",
+          "id": "4kuO9sjxoJA"
+        },
+        {
+          "titulo": "Sim",
+          "id": "WYD4RjB_2r0"
+        },
+        {
+          "titulo": "Corra e Olhe o Céu",
+          "id": "BVVT2-EOjSc"
+        },
+        {
+          "titulo": "Acontece",
+          "id": "oWezrESMSak"
+        },
+        {
+          "titulo": "Tive Sim",
+          "id": "ueL_RuE_qLo"
+        },
+        {
+          "titulo": "O Sol Nascerá",
+          "id": "TUXUqVMcA3E"
+        }
+      ],
+      "ladoB": [
+        {
+          "titulo": "Alvorada",
+          "id": "lkwoiHGPTT4"
+        },
+        {
+          "titulo": "Festa da Vinda",
+          "id": "qYpUVE2zQtU"
+        },
+        {
+          "titulo": "Quem Me Vê Sorrindo",
+          "id": "A-fcvYneoD8"
+        },
+        {
+          "titulo": "Amor Proibido",
+          "id": "WoS4ir8zSmo"
+        },
+        {
+          "titulo": "Ordenes e Farei",
+          "id": "jt0PnvFwlOE"
+        },
+        {
+          "titulo": "Alegria",
+          "id": "Ux6JN1TObeY"
+        }
+      ]
+    },
+    {
       "id": "tropicalia",
       "titulo": "Tropicália & Cia.",
       "artista": "Coletânea MPB",
